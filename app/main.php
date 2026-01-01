@@ -1,8 +1,14 @@
 <?php
 error_reporting(E_ALL);
 
-fwrite(STDOUT, "$ ");
+while (true) {
+  fwrite(STDOUT, "$ ");
 
-$command = rtrim(fgets(STDIN), "\r\n");
+  $command = rtrim(fgets(STDIN), "\r\n");
 
-fwrite(STDOUT, $command . ": command not found\n");
+  if ($command === '') {
+    continue;
+  }
+
+  fwrite(STDOUT, $command . ": command not found\n");
+}

@@ -18,7 +18,6 @@ if (is_array($PATH)) {
 }
 
 $quit = false;
-
 while ($quit === false) {
   fwrite(STDOUT, "$ ");
 
@@ -36,11 +35,6 @@ while ($quit === false) {
   } else {
     $commandKey = substr($command, 0, $spacePosition);
     $commandValue = substr($command, $spacePosition + 1);
-  }
-
-  if (array_key_exists($commandKey, $commandKeys) === false) {
-    fwrite(STDOUT, $command . ": command not found\n");
-    continue;
   }
 
   if ($commandKey === 'exit') {
@@ -77,5 +71,31 @@ while ($quit === false) {
     if ($foundCommand === false) {
       fwrite(STDOUT, "$commandValue: not found\n");
     }
+
+    continue;
+  }
+
+  $runCommand = false;
+  foreach ($PATH as $path) {
+    $filePath = "$path/$commandKey";
+    $fileExecutable = is_executable($filePath);
+
+    if ($fileExecutable === false) {
+      continue;
+    }
+
+    $runCommand = $fileExecutable;
+
+    exec($command, $output, $resultCode);
+
+    foreach ($output as $line) {
+      fwrite(STDOUT, $line . "\n");
+    }
+
+    unset($command, $output, $resultCode);
+  }
+
+  if ($runCommand === false) {
+    fwrite(STDOUT, "$commandKey: not found\n");
   }
 }

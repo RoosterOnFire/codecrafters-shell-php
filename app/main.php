@@ -8,7 +8,9 @@ while (true) {
 
   if ($command === '') {
     continue;
+  } else if ($command === 'exit') {
+    break;
+  } else {
+    fwrite(STDOUT, $command . ": command not found\n");
   }
-
-  fwrite(STDOUT, $command . ": command not found\n");
 }

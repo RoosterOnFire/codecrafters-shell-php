@@ -5,6 +5,7 @@ $commandKeys = [
   'exit' => 'exit is a shell builtin',
   'echo' => 'echo is a shell builtin',
   'type' => 'type is a shell builtin',
+  'pwd' => 'pwd is a shell builtin',
 ];
 
 $PATH = getenv('PATH');
@@ -43,6 +44,11 @@ while ($quit === false) {
 
   if ($commandKey === 'echo') {
     fwrite(STDOUT, $commandValue . "\n");
+    continue;
+  }
+
+  if ($commandKey === 'pwd') {
+    fwrite(STDOUT, getcwd() . "\n");
     continue;
   }
 

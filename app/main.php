@@ -8,9 +8,17 @@ while (true) {
 
   if ($command === '') {
     continue;
-  } else if ($command === 'exit') {
-    break;
-  } else {
-    fwrite(STDOUT, $command . ": command not found\n");
   }
+
+  if (str_starts_with($command, 'exit')) {
+    break;
+  }
+
+  if (str_starts_with($command, 'echo ')) {
+    $echo = substr($command, 5);
+    fwrite(STDOUT, $echo . "\n");
+    continue;
+  }
+
+  fwrite(STDOUT, $command . ": command not found\n");
 }

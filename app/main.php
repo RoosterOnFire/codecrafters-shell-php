@@ -7,7 +7,19 @@ $commandKeys = [
   'type' => 'type is a shell builtin',
 ];
 
-while (true) {
+$PATH = getenv('PATH');
+
+if (is_array($PATH)) {
+  // do nothing
+} elseif (is_string($PATH)) {
+  $PATH = explode(':', $PATH);
+} else {
+  throw new \Exception('PATH is not a string or array');
+}
+
+$quit = false;
+
+while ($quit === false) {
   fwrite(STDOUT, "$ ");
 
   $command = rtrim(fgets(STDIN), "\r\n");
@@ -42,11 +54,28 @@ while (true) {
 
   if ($commandKey === 'type') {
     if (array_key_exists($commandValue, $commandKeys)) {
-      fwrite(STDOUT, $commandKeys[$commandValue] . "\n");
+      fwrite(STDOUT, "$commandKeys[$commandValue]\n");
       continue;
-    } else {
+    }
+
+    $foundCommand = false;
+
+    foreach ($PATH as $path) {
+      $filePath = "$path/$commandValue";
+      $fileExecutable = is_executable($filePath);
+      $foundCommand = $fileExecutable;
+
+      if ($fileExecutable === false) {
+        continue;
+      }
+
+      fwrite(STDOUT, "$commandValue is $filePath\n");
+
+      break;
+    }
+
+    if ($foundCommand === false) {
       fwrite(STDOUT, "$commandValue: not found\n");
-      continue;
     }
   }
 }
